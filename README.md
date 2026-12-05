@@ -1,50 +1,70 @@
-# software-analisis-postural
-El software construido para la tesis titulada "Desarrollo de un sistema para el análisis postural 
-en centros de acondicionamiento físico utilizando visión por computador" contenido en el archivo 
-llamado "FinalVersion.rar" requiere la versión de python 2.7 y está segmentado en 7 archivos PY los 
-cuales corresponden a:
+# Computer Vision–Based Postural Analysis System
 
-MainWindow.py = Codigo principal
+Research software developed for the electronic engineering thesis **“Desarrollo de un sistema para el análisis postural en centros de acondicionamiento físico utilizando visión por computador”** (Development of a computer vision-based postural analysis system for fitness centers).
 
-Funciones.py = Funciones para los procesos utilizados en el código principal
+The project explores the use of Kinect depth and RGB data, image processing, geometric measurements and 3D visualization to support the study of body posture. It combines data acquisition, measurement, visualization and historical records in a desktop application.
 
-Base_Datos.py = Manejo de las funciones y arquitecturas utilizadas en el almacenamiento de datos
+## Features
 
-detect_hsv.py = Codigo modificado para facilitar la obtencion de los rangos de deteccion para el 
-espacio de color HSV
+- RGB and depth-frame acquisition through the legacy Kinect Python interface.
+- Color-marker detection using HSV image processing with OpenCV.
+- Geometric distance and angle measurements from detected points.
+- Depth-derived profiles, 3D mesh generation and visualization.
+- Local record management and measurement history using SQLite.
+- Embedded graphs for recent measurements, comparison of three depth profiles, and angle comparison across up to ten measurement dates.
+- Qt-based interface with account and record-management workflows.
 
-mplwidget.py = Configuracion inicial de la grafica embebida utilizada para la visualizacion de datos
-de profundidad obtenidas en la ultima medicion de un paciente
+## Technical stack
 
-mplwidget1.py = Configuracion inicial de la grafica embebida utilizada para la visualizacion de datos
-de profundidad entre 3 fechas distintas de un paciente
+| Area | Technology |
+| --- | --- |
+| Runtime | Python 2.7 (original research environment) |
+| User interface | PyQt5 / Qt Designer, Qt SQL |
+| Acquisition | PyKinect, Kinect sensor, Pygame |
+| Processing | NumPy, OpenCV, scikit-image, qimage2ndarray |
+| Visualization | Matplotlib, numpy-stl, trimesh, pyrender, pyglet 1.4.10 |
+| Storage | SQLite (`sqlite3`) |
 
-mplwidget2.py = Configuracion inicial de la grafica embebida utilizada para la comparacion de los 
-angulos medidos entre maximo 10 fechas distintas de un paciente
+## Project structure
 
-Entre otros archivos importantes como:
+| File | Responsibility |
+| --- | --- |
+| `MainWindow.py` | Main desktop application, acquisition, measurement and user interface workflows. |
+| `Funciones.py` | Image and depth processing, curve generation, 3D models and rendering. |
+| `Base_Datos.py` | SQLite connection, account and measurement-record management, historical queries. |
+| `detect_hsv.py` | Utility for calibrating HSV color detection thresholds. |
+| `mplwidget.py` | Embedded plot for the most recent depth measurement. |
+| `mplwidget1.py` | Embedded comparison of depth profiles from three dates. |
+| `mplwidget2.py` | Embedded comparison of measured angles from up to ten dates. |
+| `mainWindow.ui` | Qt Designer interface definition. |
+| `pyrender.rar` | Archived rendering-library customization used by the original implementation. |
 
-personas = archivo base de datos
+The original documentation also references a local SQLite database named `personas` and a distribution archive named `FinalVersion.rar`. These are not assumed to be present in the current repository. UI icons, images and Qt resource files are included in the source tree.
 
-archivos svg,jpg,png = iconos e imagenes utilizadas para la interfaz
+## Reproducing the original environment
 
-mainWindow.ui = Almacena datos de la configuración de la interfaz de usuario (Qt Designer)
+This repository preserves legacy research code. Python 2.7 is end of life, and a working installation cannot be guaranteed with current packages or operating systems.
 
-Se requieren las siguientes librerias:
+- Use an isolated legacy environment with compatible Kinect hardware, drivers and Python bindings.
+- The original setup used a modified PyQt5 binding for Python 2.7, referenced at [python-qt5](https://github.com/pyqt/python-qt5), and a customized pyrender library provided as `pyrender.rar`.
+- Review `Base_Datos.py` for database initialization and use only synthetic test records. Do not expose identifiable participant data.
+- After reconstructing the required environment, run `python MainWindow.py` from the repository root so the UI resources can be located.
 
--PyQt5 (dado a incompatibilidad en la version python 2.7 se ha instalado una modificacion por medio 
-de https://github.com/pyqt/python-qt5)
--numpy
--pygame
--pykinect
--cv2(open cv)
--qimage2ndarray
--matplotlib
--sqlite3
--skimage
--trimesh
--stl
--pyglet(v 1.4.10)
--pyrender(Esta libreria se ha modificado, dado a esto se adjunta el archivo "pyrender.rar" en la 
-presente carpeta. La carpeta una vez descomprimida, debe ser copiada o reemplazada en la carpeta de
-python\Lib\site-packages)
+A reproducible set of dependency versions and verified installation instructions are future work. Inspect archived third-party modifications before using them, and verify their licensing and compatibility.
+
+## Research context and limitations
+
+This is an academic engineering prototype, not a validated clinical diagnostic tool. Measurements depend on sensor placement, calibration, capture conditions and marker detection. Its accuracy and suitability for clinical decisions have not been established here. Use it for research and educational purposes with appropriate safeguards for any human-subject data.
+
+## Roadmap
+
+- Migrate compatible components from Python 2.7 to Python 3.
+- Separate sensor acquisition, measurement algorithms, visualization and persistence.
+- Document calibration procedures, measurement assumptions and reproducibility limits.
+- Modernize the visualization stack and replace or isolate legacy hardware integrations.
+- Add tests with synthetic or properly de-identified data.
+- Review database security, privacy and third-party dependency licensing.
+
+## Contributing and license
+
+Suggestions related to computer vision, reproducibility, documentation and modernization are welcome through GitHub Issues. No explicit repository license is currently provided. Please obtain permission before reusing or redistributing the source or bundled third-party modifications.
